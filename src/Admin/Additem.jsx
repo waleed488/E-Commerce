@@ -232,7 +232,9 @@ const Additem = () => {
         if (img) formData.append(`image${i}`, img);
       });
 
-      const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/products/productadd`, {
+      const RAW_BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://e-commerce-production-f275.up.railway.app';
+      const BACKEND_URL = RAW_BACKEND_URL.replace(/\/+$/, '');
+      const response = await fetch(`${BACKEND_URL}/api/products/productadd`, {
         method: "POST",
         body: formData,
         headers: {

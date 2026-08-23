@@ -1,6 +1,8 @@
 import axios from "axios";
 
-const BASE_URL = `${import.meta.env.VITE_BACKEND_URL}/api/orders`;
+const RAW_BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://e-commerce-production-f275.up.railway.app';
+const BACKEND_URL = RAW_BACKEND_URL.replace(/\/+$/, '');
+const BASE_URL = `${BACKEND_URL}/api/orders`;
 
 const placeOrder = async (orderData) => {
   const { data } = await axios.post(`${BASE_URL}/place`, orderData);

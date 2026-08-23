@@ -13,15 +13,28 @@ dotenv.config();
 
 const app = express();
 
+const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/+$/, '');
+
+const allowedOrigins = [
+  'https://e-commerce-z5yl.vercel.app',
+  frontendUrl,
+  'http://localhost:5173'
+];
+
 app.use(cors({
-  origin: [
-    'https://e-commerce-z5yl.vercel.app',
-    process.env.FRONTEND_URL || 'http://localhost:5173'
-  ],
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(null, true); // Alternatively allow all origins for API access
+    }
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'token']
 }));
+
+app.options('*', cors());
 app.use(express.json());
 
 app.use("/api/auth", Shoproutes);
