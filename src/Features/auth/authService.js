@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const BASE_URL = `${import.meta.env.VITE_BACKEND_URL}/api`;
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'https://e-commerce-production-f275.up.railway.app';
+const BASE_URL = `${BACKEND_URL}/api`;
 
 // register
 const register = async (userData) => {
