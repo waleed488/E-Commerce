@@ -1,7 +1,7 @@
 
 
 
-import { assets } from "../frontend_assets/assets"
+import p_img46 from '../frontend_assets/p_img46.png'
 
 const Hero = () => {
   return (
@@ -32,7 +32,8 @@ const Hero = () => {
         <div className='w-full sm:w-1/2 bg-[#ffdede]'>
           <img
             className='w-full h-full object-cover'
-            src={assets.hero_img}
+            // src={assets.hero_img}
+            src={p_img46}
             alt="Hero"
           />
         </div>

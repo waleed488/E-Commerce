@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { clearCart } from "../Features/cart/cartSlice";
-import { placeOrder } from "../Features/orders/orderSlice";
+import { placeOrder, verifyStripePayment } from "../Features/orders/orderSlice";
 
 
 const Checkout = () => {
@@ -23,6 +23,16 @@ const Checkout = () => {
   const [country, setCountry] = useState("");
   const [phone, setPhone] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("cod");
+
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const orderId = query.get("orderId");
+    if (query.get("payment_failed") && orderId) {
+      dispatch(verifyStripePayment({ orderId, success: false }));
+      toast.error("Stripe payment was cancelled or failed. Please try again.");
+      navigate("/checkout", { replace: true });
+    }
+  }, [dispatch, navigate]);
 
   const subtotal = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -73,11 +83,19 @@ const Checkout = () => {
 
       },
       paymentMethod,
-    }));
-    dispatch(clearCart());
-
-    toast.success("Order placed successfully!");
-    navigate("/order");
+    })).then((actionResult) => {
+      if (placeOrder.fulfilled.match(actionResult)) {
+        if (paymentMethod === "stripe" && actionResult.payload.session_url) {
+          window.location.href = actionResult.payload.session_url;
+        } else {
+          dispatch(clearCart());
+          toast.success("Order placed successfully!");
+          navigate("/order");
+        }
+      } else {
+        toast.error(actionResult.payload?.message || "Failed to place order.");
+      }
+    });
       
   };
 

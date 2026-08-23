@@ -63,20 +63,49 @@
 
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchUserOrders } from '../Features/orders/orderSlice';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { clearCart } from '../Features/cart/cartSlice';
+import { fetchUserOrders, verifyStripePayment } from '../Features/orders/orderSlice';
 
 const Orders = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const orders = useSelector(state => state.orders.orders);
   const isLoading = useSelector(state => state.orders.isLoading); // ← from Redux
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem("user") || "{}");
-    console.log("USER:", user); // ← check this in console
-    if (user?.id) {
-      dispatch(fetchUserOrders(user.id));
+    const query = new URLSearchParams(window.location.search);
+    const sessionId = query.get("session_id");
+    const orderId = query.get("orderId");
+
+    const loadOrders = () => {
+      if (user?.id) {
+        dispatch(fetchUserOrders(user.id));
+      }
+    };
+
+    if (sessionId && orderId) {
+      dispatch(verifyStripePayment({ orderId, success: true }))
+        .then((result) => {
+          if (verifyStripePayment.fulfilled.match(result)) {
+            dispatch(clearCart());
+            toast.success("Payment successful! Your order has been placed.");
+          } else {
+            toast.error("Payment verification failed.");
+          }
+          loadOrders();
+          // Remove query params from the URL
+          navigate("/order", { replace: true });
+        })
+        .catch(() => {
+          loadOrders();
+        });
+    } else {
+      loadOrders();
     }
-  }, [dispatch]);
+  }, [dispatch, navigate]);
 
   if (isLoading) return <p className="p-6">Loading orders...</p>;
 

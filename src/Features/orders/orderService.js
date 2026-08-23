@@ -22,5 +22,10 @@ const updateOrderStatus = async ({ id, status }) => {
   return data;
 };
 
-const orderService = { placeOrder, getUserOrders, getAllOrders , updateOrderStatus };
+const verifyStripe = async ({ orderId, success }) => {
+  const { data } = await axios.post(`${BASE_URL}/verify-stripe`, { orderId, success });
+  return data;
+};
+
+const orderService = { placeOrder, getUserOrders, getAllOrders, updateOrderStatus, verifyStripe };
 export default orderService;

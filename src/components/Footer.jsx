@@ -9,7 +9,7 @@ export default function Footer() {
         {/* Brand Section */}
         <div>
           <h2 className="text-2xl font-bold text-gray-800 mb-3">
-            ShopEase
+           NexCart
           </h2>
           <p className="text-gray-500 text-sm leading-relaxed">
             Your one-stop destination for modern shopping.

@@ -6,6 +6,8 @@ import mongoose from "mongoose";
 import Shoproutes from "./routes/Authroute.js";
 import OrderRouter from "./routes/Orderroute.js";
 import Productroute from "./routes/Productroute.js";
+import bcrypt from "bcryptjs";
+import User from "./modals/User.js";
 
 dotenv.config();
 
@@ -25,8 +27,31 @@ app.use('/api/orders', OrderRouter);
   });
 
 mongoose.connect(process.env.MONGO_URL)
-.then(() => {
+.then(async () => {
     console.log("✅ Connected to MongoDB");
+
+    // Seed Admin User
+    try {
+        const adminEmail = process.env.ADMIN_EMAIL || "admin@example.com";
+        const adminPassword = process.env.ADMIN_PASSWORD || "adminpassword123";
+        
+        const adminExists = await User.findOne({ email: adminEmail });
+        if (!adminExists) {
+            const hashedPassword = await bcrypt.hash(adminPassword, 10);
+            const newAdmin = new User({
+                name: "Admin User",
+                email: adminEmail,
+                password: hashedPassword,
+                role: "admin"
+            });
+            await newAdmin.save();
+            console.log(`🔑 Seeded admin user: ${adminEmail}`);
+        } else {
+            console.log(`🔑 Admin user already exists: ${adminExists.email}`);
+        }
+    } catch (err) {
+        console.error("❌ Failed to seed admin user:", err);
+    }
 
     app.listen(process.env.PORT || 5000, () => {
         console.log("Server is running on port " + (process.env.PORT || 5000));

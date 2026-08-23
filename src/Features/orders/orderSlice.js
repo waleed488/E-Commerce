@@ -173,6 +173,19 @@ export const updateOrderStatus = createAsyncThunk(
   }
 );
 
+// verify stripe payment
+export const verifyStripePayment = createAsyncThunk(
+  "orders/verifyStripePayment",
+  async ({ orderId, success }, thunkAPI) => {
+    try {
+      const response = await orderService.verifyStripe({ orderId, success });
+      return response;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.response.data);
+    }
+  }
+);
+
 const orderSlice = createSlice({
   name: "orders",
   initialState: {
@@ -233,6 +246,28 @@ const orderSlice = createSlice({
   if (index !== -1) state.adminOrders[index] = updated;
 })
       .addCase(updateOrderStatus.rejected, (state, action) => {
+        state.error = action.payload;
+      })
+
+      // verify stripe payment
+      .addCase(verifyStripePayment.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(verifyStripePayment.fulfilled, (state, action) => {
+        state.isLoading = false;
+        const updated = action.payload.order;
+        if (updated) {
+          const index = state.orders.findIndex((o) => o._id === updated._id);
+          if (index !== -1) {
+            state.orders[index] = updated;
+          } else {
+            state.orders.push(updated);
+          }
+        }
+      })
+      .addCase(verifyStripePayment.rejected, (state, action) => {
+        state.isLoading = false;
         state.error = action.payload;
       });
   },
