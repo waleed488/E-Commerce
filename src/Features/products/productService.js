@@ -1,6 +1,6 @@
 // import axios from "axios";
 
-// const BASE_URL = "http://localhost:4000/api/products";
+// const BASE_URL = `${import.meta.env.VITE_BACKEND_URL}/api/products`;
 
 
 // const getProducts = async () => {
@@ -14,7 +14,7 @@
 
 import axios from "axios";
 
-const BASE_URL = "http://localhost:4000/api/products";
+const BASE_URL = `${import.meta.env.VITE_BACKEND_URL}/api/products`;
 
 // get all products
 const getProducts = async () => {

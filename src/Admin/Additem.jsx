@@ -200,7 +200,7 @@ const Additem = () => {
   //   };
 
   //   try {
-  //     await axios.post("http://localhost:4000/api/products/productadd", newProduct); // ← ADD
+  //     await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/products/productadd`, newProduct); // ← ADD
   //     dispatch(addProduct(newProduct));     // ← kept your dispatch
   //     toast.success("Product added!");      // ← ADD
   //   } catch (error) {
@@ -232,7 +232,7 @@ const Additem = () => {
         if (img) formData.append(`image${i}`, img);
       });
 
-      const response = await fetch("http://localhost:4000/api/products/productadd", {
+      const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/products/productadd`, {
         method: "POST",
         body: formData,
         headers: {

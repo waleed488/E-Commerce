@@ -52,8 +52,8 @@ const placeOrder = async (req, res) => {
                 payment_method_types: ["card"],
                 line_items,
                 mode: "payment",
-                success_url: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/order?session_id={CHECKOUT_SESSION_ID}&orderId=${newOrder._id}`,
-                cancel_url: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/checkout?payment_failed=true&orderId=${newOrder._id}`,
+                success_url: `${process.env.FRONTEND_URL}/order?session_id={CHECKOUT_SESSION_ID}&orderId=${newOrder._id}`,
+                cancel_url: `${process.env.FRONTEND_URL}/checkout?payment_failed=true&orderId=${newOrder._id}`,
                 metadata: {
                     orderId: newOrder._id.toString(),
                 },

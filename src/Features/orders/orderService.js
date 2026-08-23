@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://localhost:4000/api/orders";
+const BASE_URL = `${import.meta.env.VITE_BACKEND_URL}/api/orders`;
 
 const placeOrder = async (orderData) => {
   const { data } = await axios.post(`${BASE_URL}/place`, orderData);
