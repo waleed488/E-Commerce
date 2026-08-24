@@ -47,43 +47,45 @@ function App() {
   };
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col">
       <Header />
       <ToastContainer />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/collection" element={<Shop />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/product/:id" element={<ProductsPage />} />
-        <Route path='/login' element={<Login />} />
-        <Route path='/register' element={<Register />} />
-        <Route path='/admin-login' element={<AdminLogin />} />
-        <Route path="*" element={<NotFound />} />
+      <main className="flex-1 px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] min-h-[80vh]">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/collection" element={<Shop />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/product/:id" element={<ProductsPage />} />
+          <Route path='/login' element={<Login />} />
+          <Route path='/register' element={<Register />} />
+          <Route path='/admin-login' element={<AdminLogin />} />
+          <Route path="*" element={<NotFound />} />
 
-        {/*  protected user routes */}
-        <Route path='/checkout' element={
-          <ProtectedRoute><Checkout /></ProtectedRoute>
-        } />
-        <Route path='/order' element={
-          <ProtectedRoute><Orders /></ProtectedRoute>
-        } />
+          {/*  protected user routes */}
+          <Route path='/checkout' element={
+            <ProtectedRoute><Checkout /></ProtectedRoute>
+          } />
+          <Route path='/order' element={
+            <ProtectedRoute><Orders /></ProtectedRoute>
+          } />
 
-        {/*  protected admin routes */}
-        <Route path='/admin-dashboard' element={
-          <ProtectedAdminRoute><Dashboard /></ProtectedAdminRoute>
-        }>
-          <Route path="add-items" element={<Additem />} />
-          <Route path="list-items" element={<Listitem />} />
-          <Route path="orders" element={<OrderAdmin />} />
-        </Route>
+          {/*  protected admin routes */}
+          <Route path='/admin-dashboard' element={
+            <ProtectedAdminRoute><Dashboard /></ProtectedAdminRoute>
+          }>
+            <Route path="add-items" element={<Additem />} />
+            <Route path="list-items" element={<Listitem />} />
+            <Route path="orders" element={<OrderAdmin />} />
+          </Route>
 
-      </Routes>
+        </Routes>
+      </main>
 
       <Footer />
-    </>
+    </div>
   )
 }
 

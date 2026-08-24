@@ -1,5 +1,5 @@
 
-import { LogOut, Package, ShoppingBag, User } from 'lucide-react';
+import { LogOut, Package, ShoppingBag, User, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
@@ -11,6 +11,7 @@ export default function Header() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
 
   const handleLogout = () => {
@@ -128,7 +129,68 @@ export default function Header() {
           </Link>
         )}
 
+        <Menu onClick={() => setMenuOpen(true)} className="w-5 h-5 cursor-pointer sm:hidden text-gray-700 hover:text-black" />
+
       </div>
+
+      {/* Mobile Menu Backdrop */}
+      {menuOpen && (
+        <div 
+          className="fixed inset-0 bg-black/40 z-40 transition-opacity duration-300 sm:hidden"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+
+      {/* Mobile Menu Drawer */}
+      <div className={`fixed top-0 right-0 bottom-0 bg-white z-50 shadow-2xl transition-all duration-300 flex flex-col sm:hidden ${menuOpen ? 'w-[280px]' : 'w-0 overflow-hidden'}`}>
+        <div className="flex flex-col text-gray-600 h-full">
+          {/* Header of Mobile Menu */}
+          <div className="flex items-center justify-between p-5 border-b">
+            <span className="font-bold text-gray-800 text-lg">Menu</span>
+            <X onClick={() => setMenuOpen(false)} className="w-5 h-5 cursor-pointer text-gray-700 hover:text-black" />
+          </div>
+          
+          {/* Navigation Links */}
+          <div className="flex flex-col py-4">
+            <NavLink 
+              onClick={() => setMenuOpen(false)} 
+              className={({ isActive }) => `py-3 pl-6 border-b text-sm font-medium transition-colors ${isActive ? 'text-black bg-gray-50 border-r-4 border-black' : 'hover:text-black hover:bg-gray-50'}`} 
+              to="/"
+            >
+              HOME
+            </NavLink>
+            <NavLink 
+              onClick={() => setMenuOpen(false)} 
+              className={({ isActive }) => `py-3 pl-6 border-b text-sm font-medium transition-colors ${isActive ? 'text-black bg-gray-50 border-r-4 border-black' : 'hover:text-black hover:bg-gray-50'}`} 
+              to="/collection"
+            >
+              COLLECTION
+            </NavLink>
+            <NavLink 
+              onClick={() => setMenuOpen(false)} 
+              className={({ isActive }) => `py-3 pl-6 border-b text-sm font-medium transition-colors ${isActive ? 'text-black bg-gray-50 border-r-4 border-black' : 'hover:text-black hover:bg-gray-50'}`} 
+              to="/about"
+            >
+              ABOUT
+            </NavLink>
+            <NavLink 
+              onClick={() => setMenuOpen(false)} 
+              className={({ isActive }) => `py-3 pl-6 border-b text-sm font-medium transition-colors ${isActive ? 'text-black bg-gray-50 border-r-4 border-black' : 'hover:text-black hover:bg-gray-50'}`} 
+              to="/contact"
+            >
+              CONTACT
+            </NavLink>
+            <NavLink 
+              onClick={() => setMenuOpen(false)} 
+              className={({ isActive }) => `py-3 pl-6 border-b text-sm font-medium transition-colors ${isActive ? 'text-black bg-gray-50 border-r-4 border-black' : 'hover:text-black hover:bg-gray-50'}`} 
+              to="/admin-login"
+            >
+              Admin Panel
+            </NavLink>
+          </div>
+        </div>
+      </div>
+
     </header>
   );
 }

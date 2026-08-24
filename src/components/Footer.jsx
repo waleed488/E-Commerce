@@ -23,7 +23,7 @@ export default function Footer() {
             Quick Links
           </h4>
 
-          <div className="flex gap-6 text-gray-500 text-sm">
+          <div className="flex flex-wrap gap-4 sm:gap-6 text-gray-500 text-sm">
             <span className="hover:text-black cursor-pointer transition">
               Home
             </span>

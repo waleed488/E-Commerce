@@ -43,7 +43,7 @@ const Cart = () => {
             {cartItems.map((item, index) => (
               <li
                 key={index}
-                className="py-4 border-t border-b text-gray-700 grid grid-cols-[4fr_0.5fr_0.5fr] items-center gap-4"
+                className="py-4 border-t border-b text-gray-700 grid grid-cols-[4fr_1.2fr_0.8fr] sm:grid-cols-[4fr_0.5fr_0.5fr] items-center gap-4"
               >
                
                 <div className="flex items-start gap-6">

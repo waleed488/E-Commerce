@@ -299,29 +299,29 @@ const Additem = () => {
         value={productDescription} onChange={(e) => setProductDescription(e.target.value)}
       />
 
-      <div className="flex gap-6 mb-5">
-        <div>
+      <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-5">
+        <div className="w-full sm:w-auto">
           <p className="font-medium mb-2">Product category</p>
-          <select className="border border-gray-300 rounded px-3 py-2 outline-none"
+          <select className="border border-gray-300 rounded px-3 py-2 outline-none w-full sm:w-auto"
             value={productCategory} onChange={(e) => setProductCategory(e.target.value)}>
             <option>Men</option>
             <option>Women</option>
             <option>Kids</option>
           </select>
         </div>
-        <div>
+        <div className="w-full sm:w-auto">
           <p className="font-medium mb-2">Sub category</p>
-          <select className="border border-gray-300 rounded px-3 py-2 outline-none"
+          <select className="border border-gray-300 rounded px-3 py-2 outline-none w-full sm:w-auto"
             value={productSubCategory} onChange={(e) => setProductSubCategory(e.target.value)}>
             <option>Topwear</option>
             <option>Bottomwear</option>
             <option>Winterwear</option>
           </select>
         </div>
-        <div>
+        <div className="w-full sm:w-auto">
           <p className="font-medium mb-2">Product Price</p>
           <input type="number"
-            className="border border-gray-300 rounded px-3 py-2 w-24 outline-none"
+            className="border border-gray-300 rounded px-3 py-2 w-full sm:w-24 outline-none"
             value={productPrice} onChange={(e) => setProductPrice(e.target.value)}
           />
         </div>

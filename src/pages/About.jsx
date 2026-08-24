@@ -2,7 +2,7 @@ import { assets } from '../frontend_assets/assets';
 
 const About = () => {
   return (
-    <div className="px-4 sm:px-10 py-10">
+    <div className="py-10">
 
       {/* ABOUT US HEADING */}
       <div className="flex items-center justify-center gap-3 mb-12">
